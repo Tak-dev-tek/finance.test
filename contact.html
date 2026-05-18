@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Elite Heritage Finance</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Elite Heritage Finance</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="prets.html">Prêts</a></li>
+      <li><a href="temoignages.html">Témoignages</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="#" class="btn-gold">Espace Client</a>
+    <button class="burger" id="burger">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-header">
+    <div class="page-header-content animate-up">
+      <h1>Contactez l'Excellence</h1>
+      <p>Notre cabinet de haute finance est à votre disposition pour concrétiser vos ambitions patrimoniales. Une réponse personnalisée sous 24 heures ouvrées.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section contact-layout">
+    <!-- Infos bureau -->
+    <div class="contact-info animate-up">
+      <h3>Nos Bureaux</h3>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <span class="info-label">Siège Social</span>
+          <p>12 Place de la Concorde<br/>75008 Paris, France</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <span class="info-label">Ligne Privée</span>
+          <p>+33 (0) 184 20 40 00</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉</div>
+        <div>
+          <span class="info-label">Correspondance</span>
+          <p>contact@elite-heritage.com</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <span class="info-label">Horaires</span>
+          <p>Lundi – Vendredi: 09h – 19h<br/>Sur rendez-vous uniquement.</p>
+        </div>
+      </div>
+      <blockquote class="contact-quote">
+        "La discrétion et la stabilité sont les fondations de notre héritage financier."
+      </blockquote>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="contact-form-wrapper animate-up" style="animation-delay:.15s">
+      <!-- Message de succès (caché par défaut) -->
+      <div id="success-msg" class="success-msg" style="display:none;">
+        ✅ Votre demande a été envoyée avec succès. Nous vous répondrons sous 24h ouvrées.
+      </div>
+      <!-- Message d'erreur (caché par défaut) -->
+      <div id="error-msg" class="error-msg" style="display:none;">
+        ❌ Une erreur est survenue. Veuillez réessayer ou nous appeler directement.
+      </div>
+
+      <form id="contactForm" action="send_email.php" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Entrez votre nom complet" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="objet">Objet</label>
+          <input type="text" id="objet" name="objet" placeholder="Sujet de votre demande" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Comment pouvons-nous vous accompagner ?" required></textarea>
+        </div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn-gold btn-submit" id="submitBtn">
+            Envoyer la demande →
+          </button>
+          <span class="ssl-note">🔒 Transmission sécurisée SSL 256-bit</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4 class="footer-brand">Elite Heritage Finance</h4>
+        <p>L'excellence financière au service de votre patrimoine depuis 2004.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul><li><a href="#">Gestion Privée</a></li><li><a href="#">Crédit Privé</a></li><li><a href="#">Investissements</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul><li><a href="#">Confidentialité</a></li><li><a href="#">CGU</a></li><li><a href="#">Mentions Légales</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul><li>12 Place Vendôme, 75001 Paris</li><li>+33 (0) 1 84 20 40 00</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Elite Heritage Finance. Prestige & Excellence.</p></div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Soumission AJAX du formulaire
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Envoi en cours…';
+      btn.disabled = true;
+
+      const formData = new FormData(this);
+
+      fetch('send_email.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('success-msg').style.display = 'block';
+          document.getElementById('error-msg').style.display = 'none';
+          this.reset();
+        } else {
+          document.getElementById('error-msg').style.display = 'block';
+          document.getElementById('success-msg').style.display = 'none';
+        }
+      })
+      .catch(() => {
+        document.getElementById('error-msg').style.display = 'block';
+      })
+      .finally(() => {
+        btn.textContent = 'Envoyer la demande →';
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
